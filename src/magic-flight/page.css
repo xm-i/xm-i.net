@@ -1,76 +1,57 @@
 @import '../style.css';
 
-.mf-shell {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 32px 24px 56px;
-}
-
 .mf-header {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 40px;
 }
 
-.mf-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+.mf-header .site-name {
+  text-decoration: none;
 }
 
-.mf-topbar .header-link {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-}
-
-#sound-toggle[aria-pressed='false'] .mf-sound-wave {
-  opacity: 0.25;
+.mf-header .site-name:hover {
+  text-decoration: underline;
 }
 
 .mf-intro {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 40px;
 }
 
-.mf-title {
-  font-size: 1.875rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
+.mf-intro h1 {
+  font-size: 2rem;
+  line-height: 1.4;
 }
 
-.mf-subtitle {
-  font-size: 0.9375rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  max-width: 65ch;
+.mf-intro p {
+  margin-top: 4px;
 }
 
-.mf-main {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+.mf-sound {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
 }
 
-.mf-stage-panel {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.06);
-  overflow: hidden;
-  padding: 0;
-  display: block;
+.mf-sound:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.mf-stage {
+  margin-top: 20px;
+  box-shadow: var(--shadow);
 }
 
 .win98-desktop {
   position: relative;
   background-color: #008080;
-  font-family: 'MS PGothic', 'ＭＳ Ｐゴシック', 'Noto Sans JP', sans-serif;
+  font-family: 'MS PGothic', 'ＭＳ Ｐゴシック', 'LINE Seed JP', sans-serif;
   color: #000000;
   display: flex;
   flex-direction: column;
@@ -80,7 +61,7 @@
 .win98-workspace {
   position: relative;
   min-height: 586px;
-  padding: 24px 24px 28px;
+  padding: 24px 24px 28px 88px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -278,7 +259,7 @@
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   color: #dfdfdf;
-  font-family: var(--font-sans);
+  font-family: var(--font);
   font-size: 13px;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -490,7 +471,7 @@
   text-align: center;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--text);
   background-color: rgba(224, 247, 255, 0.88);
   border-radius: 0;
 }
@@ -505,60 +486,35 @@
 }
 
 .mf-controls {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
-  overflow: hidden;
+  margin-top: 48px;
 }
 
-.mf-controls-list {
-  display: flex;
-  flex-direction: column;
+.mf-controls h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
 }
 
-.mf-control-row {
+.mf-controls dl {
+  margin-top: 12px;
+}
+
+.mf-controls dl > div {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 16px;
-  padding: 16px 24px;
-  align-items: baseline;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 24px;
+  padding-block: 6px;
 }
 
-.mf-control-row + .mf-control-row {
-  border-top: 1px solid var(--border-subtle);
+.mf-controls dt {
+  font-weight: 700;
 }
 
-.mf-control-label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.mf-control-desc {
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-.mf-control-desc kbd {
-  display: inline-block;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 879px) {
-  .win98-workspace {
-    padding-left: 88px;
-  }
+.mf-controls kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--text-sub);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.875em;
 }
 
 @media (max-width: 820px) {
@@ -573,34 +529,27 @@
 }
 
 @media (max-width: 768px) {
-  .mf-shell {
-    padding: 24px 16px 40px;
-  }
-
-  .mf-header {
-    padding-bottom: 20px;
-    margin-bottom: 20px;
-  }
-
-  .mf-topbar {
-    margin-bottom: 20px;
-  }
-
-  .mf-title {
-    font-size: 1.5rem;
-  }
-
-  .mf-stage-panel {
-    padding: 0;
-  }
-
   .win98-workspace {
     padding: 12px 8px 14px;
   }
+}
 
-  .mf-control-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 16px;
+@media (max-width: 640px) {
+  .mf-header {
+    margin-bottom: 28px;
+  }
+
+  .mf-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mf-intro h1 {
+    font-size: 1.5rem;
+  }
+
+  .mf-controls dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 10px;
   }
 }

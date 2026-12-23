@@ -5,47 +5,34 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f6f5f1" />
+  <meta name="theme-color" content="#cfd6da" />
   <title>MAGIC FLIGHT | xm-i.net</title>
-  <meta name="description" content="1990年代後半にNECのパソコンなどにプリインストールされていたタイピングソフト「MAGIC FLIGHT」のブラウザ再現版。" />
+  <meta name="description" content="90年代後半のNECのパソコンなどに入っていたタイピングソフト「MAGIC FLIGHT」を、ブラウザで再現したもの。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap" />
 </head>
 
 <body>
-  <div class="mf-shell">
-    <header class="mf-header">
-      <div class="mf-topbar">
-        <a href="/" class="header-link">
-          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-          作ったもの一覧へ戻る
-        </a>
+  <div class="page">
+    <header class="site-header mf-header">
+      <a href="/" class="site-name">xm-i.net</a>
+      <a href="https://github.com/xm-i">GitHub</a>
+    </header>
 
-        <button type="button" id="sound-toggle" class="header-link" aria-pressed="true">
-          <svg class="btn-icon mf-sound-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path class="mf-sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path class="mf-sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
+    <main>
+      <div class="mf-intro">
+        <div>
+          <h1>MAGIC FLIGHT</h1>
+          <p>90年代後半のNECのパソコンなどに入っていたタイピングソフトを、ブラウザで再現したもの。遊ぶにはキーボードが必要です。</p>
+        </div>
+        <button type="button" id="sound-toggle" class="mf-sound" aria-pressed="true">
           <span id="sound-toggle-label">効果音 ON</span>
         </button>
       </div>
 
-      <div class="mf-intro">
-        <h1 class="mf-title">MAGIC FLIGHT</h1>
-        <p class="mf-subtitle">1990年代後半にNECのパソコンなどにプリインストールされていたタイピングソフトの再現版。</p>
-      </div>
-    </header>
-
-    <main class="mf-main">
-      <section class="mf-stage-panel" aria-label="MAGIC FLIGHT ゲーム画面">
+      <section class="mf-stage" aria-label="MAGIC FLIGHT ゲーム画面">
         <div id="win98-desktop" class="win98-desktop">
           <div class="win98-workspace">
             <div class="win98-icons">
@@ -257,34 +244,28 @@
         </div>
       </section>
 
-      <section class="mf-controls" aria-label="操作方法">
-        <dl class="mf-controls-list">
-          <div class="mf-control-row">
-            <dt class="mf-control-label">タイトル</dt>
-            <dd class="mf-control-desc">
-              クリックまたはキー入力で進み、<kbd>↑</kbd> <kbd>↓</kbd> と <kbd>Enter</kbd> で難易度を選択
-            </dd>
+      <section class="mf-controls">
+        <h2>遊びかた</h2>
+        <dl>
+          <div>
+            <dt>タイトル</dt>
+            <dd>キーを押すかクリックで進み、<kbd>↑</kbd> <kbd>↓</kbd> と <kbd>Enter</kbd> で難易度を選びます。</dd>
           </div>
-          <div class="mf-control-row">
-            <dt class="mf-control-label">ステージ選択</dt>
-            <dd class="mf-control-desc">
-              島をクリックまたは <kbd>Tab</kbd> / <kbd>BS</kbd> で移動し、<kbd>Enter</kbd> / <kbd>Space</kbd> で開始、<kbd>Esc</kbd>
-              でタイトルへ戻る
-            </dd>
+          <div>
+            <dt>島の選択</dt>
+            <dd><kbd>Tab</kbd> で次の島、<kbd>BS</kbd> で前の島へ移動し、<kbd>Enter</kbd> で始めます。島のクリックでも選べます。<kbd>Esc</kbd> でタイトルに戻ります。</dd>
           </div>
-          <div class="mf-control-row">
-            <dt class="mf-control-label">プレイ中</dt>
-            <dd class="mf-control-desc">
-              <kbd>Space</kbd> でスタート、半角英数 (IMEオフ) でローマ字入力、<kbd>Esc</kbd> で中止
-            </dd>
+          <div>
+            <dt>プレイ中</dt>
+            <dd><kbd>Space</kbd> でスタート。IMEをオフにして、ローマ字で打ちます。<kbd>Esc</kbd> で中止します。</dd>
           </div>
         </dl>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p class="footer-note">&copy; 2026 xm-i</p>
-      <p class="footer-note">タイピングエンジン: libspark typas (shohei909) に基づく</p>
+      <p>&copy; 2026 xm-i</p>
+      <p>タイピングエンジン: libspark typas (shohei909) に基づく</p>
     </footer>
   </div>
 
